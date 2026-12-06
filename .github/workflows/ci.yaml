@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
+      - run: go vet ./...
+      # With Docker: the runner has it.
+      - run: go test -v ./...
+        env:
+          IDPK_DOCKER_TESTS: "1"
+
+  # What a developer runs: idpk dev starts the database, and a command run
+  # through it reaches the database with the app's DATABASE_URL.
+  dev:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go install ./cmd/idpk
+      - name: idpk dev
+        working-directory: internal/dev/testdata
+        run: |
+          idpk dev
+          idpk dev -- sh -c 'psql "$DATABASE_URL" -Atc "select current_database()"' | tee out
+          grep -qx orders_db out
+          idpk dev -c migrate -- sh -c 'test -n "$DATABASE_URL"'
+          idpk dev down --volumes

@@ -1,0 +1,21 @@
+name: orders
+services:
+  db: { type: postgres }
+components:
+  api:
+    image: app
+    port: 8080
+    env:
+      DATABASE_URL: ${services.db.url}
+      MODE: local
+    expose: { path: / }
+  worker:
+    image: app
+    command: [/app, worker]
+    env:
+      PGHOST: ${services.db.host}
+migrate:
+  image: app
+  command: [/app, migrate]
+  env:
+    DATABASE_URL: ${services.db.url}
