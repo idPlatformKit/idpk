@@ -56,7 +56,7 @@ Each service is a container named `idpk-<app>-<service>`, with a volume of the s
 ## Limits
 
 - **Only what `app.yaml` declares**: the app runs from its sources, not from its image, and the components aren't started for you. Run each one through `idpk dev -c <component> -- …`.
-- **The image's Postgres major is pinned by hand.** The platform's server currently runs Bitnami's `latest` (18.7 when this was written): pinning it, and checking that both stay on the same major, is [Orchestrator#74](https://github.com/idPlatformKit/Orchestrator/issues/74).
+- **The local Postgres is `postgres:<major>`**, the platform server's major (its exact version is pinned in the Orchestrator, [#74](https://github.com/idPlatformKit/Orchestrator/issues/74)). CI fails when the two majors differ: an upgrade of the platform's major changes `internal/dev/services.go` too.
 - OpenBao secrets in `env` aren't in the `App` yet. When they are, `idpk dev` will need development values, declared in the app's repository.
 - Against the cluster (the app running locally with its staging services), `idpk dev --remote`, is planned with the inner loop of [#33](https://github.com/idPlatformKit/Orchestrator/issues/33).
 - A command run through `idpk dev -- …` doesn't read from the terminal. It runs in its own process group, so that Ctrl-C and SIGTERM reach the program `go run` builds, which `go run` doesn't pass signals on to.
