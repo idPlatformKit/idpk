@@ -1,7 +1,7 @@
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/idPlatformKit/Orchestrator/functions/app v0.0.0-20261206110157-376204d543e5 h1:I2MG4u5kaNCNcI0Yatsk8S4jPCB6l0zw9noIfnoMZSw=
-github.com/idPlatformKit/Orchestrator/functions/app v0.0.0-20261206110157-376204d543e5/go.mod h1:nqInGRC30Tb1FQcIQGP+Dmt24dfwTVPq6pndDyCvKRk=
+github.com/idPlatformKit/Orchestrator/functions/app v0.0.0-20261206172018-395e1a96c2dd h1:vbRBbYrJn4w1HP09k1KtPbWLsQzliR4NokbvTG8KaGQ=
+github.com/idPlatformKit/Orchestrator/functions/app v0.0.0-20261206172018-395e1a96c2dd/go.mod h1:nqInGRC30Tb1FQcIQGP+Dmt24dfwTVPq6pndDyCvKRk=
 go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
 go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
 go.yaml.in/yaml/v3 v3.0.4 h1:tfq32ie2Jv2UxXFdLJdh3jXuOzWiL1fo0bu/FbuKpbc=
