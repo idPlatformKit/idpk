@@ -25,6 +25,22 @@ jobs:
         env:
           IDPK_DOCKER_TESTS: "1"
 
+  # The local Postgres has the platform server's major: the version pinned in
+  # the Orchestrator's values (Orchestrator#74).
+  postgres-major:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          platform=$(curl -sSf https://raw.githubusercontent.com/idPlatformKit/Orchestrator/main/platform/postgres-server/values.yaml |
+            sed -n 's/^# postgres-version: *//p')
+          local=$(sed -n 's/.*image: *"postgres:\([0-9]*\)".*/\1/p' internal/dev/services.go)
+          echo "platform: PostgreSQL $platform, idpk dev: postgres:$local"
+          [ -n "$platform" ] && [ -n "$local" ] && [ "${platform%%.*}" = "$local" ] || {
+            echo "::error::idpk dev runs postgres:$local, the platform runs PostgreSQL $platform: change internal/dev/services.go"
+            exit 1
+          }
+
   # What a developer runs: idpk dev starts the database, and a command run
   # through it reaches the database with the app's DATABASE_URL.
   dev:
